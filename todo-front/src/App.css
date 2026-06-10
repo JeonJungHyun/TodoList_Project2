@@ -1,0 +1,141 @@
+/* 전체 뒷 배경: 카드와 확실히 구분되도록 편안한 밝은 회색 계열 배치 */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f0f4f8; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 1. 가운데 정렬 & 2. 노란색 카드 형태 컴포넌트 */
+.todo-container {
+  max-width: 420px;
+  margin: 60px auto; 
+  padding: 30px 24px;
+  background-color: #fef08a; /* 따뜻하고 귀여운 파스텔톤 노란색 카드 배경 */
+  border-radius: 16px; 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* 카드가 돋보이도록 그림자 강화 */
+}
+
+.todo-title {
+  text-align: center;
+  color: #1e293b;
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* input과 button 입력 영역 */
+.todo-form {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+/* [중요] 3. 마우스 올리면 위로 뿅! 올라오는 효과 추가 */
+.todo-input {
+  flex-grow: 1;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+  background-color: #ffffff;
+  
+  /* 부드러운 애니메이션 변화를 위한 속성 선언 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s; 
+}
+
+/* 마우스를 올렸을 때(hover) 위로 3px 뿅 이동하고 그림자 주기 */
+.todo-input:hover {
+  transform: translateY(-3px); 
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+  border-color: #94a3b8;
+}
+
+/* 클릭(focus)했을 때도 유지 또는 좀 더 진하게 */
+.todo-input:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+  border-color: #ca8a04; /* 노란색 카드와 어울리는 포커스 선 */
+}
+
+.todo-button {
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: #ca8a04; /* 진한 노란색 버튼 */
+  color: white;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.todo-button:hover {
+  background-color: #a16207;
+}
+
+/* 할 일 목록 스타일 */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* 노란 배경에 어울리는 투명한 구분선 */
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-text {
+  font-size: 16px;
+  color: #334155;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+/* 완료(done) 되었을 때 */
+.todo-text.done {
+  text-decoration: line-through;
+  color: #a1a1aa; 
+}
+
+/* 버튼 스타일링 */
+.btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-toggle {
+  background-color: rgba(255, 255, 255, 0.6); /* 반투명 흰색 */
+  color: #475569;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: white;
+}
+
+.todo-empty {
+  text-align: center;
+  color: #71717a;
+  margin-top: 24px;
+  font-size: 14px;
+}
